@@ -209,8 +209,7 @@ RULES = (
 def captures(original: str, match: re.Match[str]) -> dict[str, str]:
     values = {}
     for name in match.groupdict():
-        start, end = match.span(name)
-        values[name] = original[start:end]
+        values[name] = match.group(name)
     return values
 
 
@@ -239,7 +238,7 @@ class WitnessBot:
                 return self.last_response
 
 
-def main() -> None:
+def main():
     bot = WitnessBot()
     print(f"Gość: {WELCOME}")
     while not bot.finished:
