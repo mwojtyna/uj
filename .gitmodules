@@ -47,3 +47,6 @@
 	path = wbudowane/GeneticAlgorithm
 	url = git@github.com:NotEmbeddedEngineering/GeneticAlgorithm.git
 	branch = main
+[submodule "SmartCalculations"]
+	path = SmartCalculations
+	url = git@github.com:NotEmbeddedEngineering/SmartCalculations.git
