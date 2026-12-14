@@ -65,10 +65,6 @@ class Game:
                 else:
                     self.melt_snowflake(event.pos)
 
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
-                if self.game_over:
-                    self.create_items()
-
         return True
 
     def melt_snowflake(self, position: tuple[int, int]) -> None:
