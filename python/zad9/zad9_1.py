@@ -1,11 +1,6 @@
 import random
 import pygame
 
-# obejście problemu z cyklicznym importem fontów z pygame, inaczej crashuje
-from pygame import (
-    _freetype as freetype,
-)
-
 WIDTH = 800
 HEIGHT = 600
 FPS = 60
@@ -44,14 +39,12 @@ class Snowflake(pygame.sprite.Sprite):
 class Game:
     def __init__(self) -> None:
         pygame.init()
-        # pygame.font importuje się błędnie w zainstalowanym buildzie pod Pythonem 3.14
-        freetype.init()
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption("Padający śnieg")
         self.clock = pygame.time.Clock()
-        self.font = freetype.Font(None, 30)
-        self.large_font = freetype.Font(None, 56)
-        self.small_font = freetype.Font(None, 23)
+        self.font = pygame.font.Font(None, 30)
+        self.large_font = pygame.font.Font(None, 56)
+        self.small_font = pygame.font.Font(None, 23)
         self.create_items()
 
     def create_items(self) -> None:
@@ -132,7 +125,7 @@ class Game:
             )
             restart = self.render_text(
                 self.small_font,
-                "Kliknij, aby zagrać ponownie (R)",
+                "Kliknij, aby zagrać ponownie",
                 (159, 200, 229),
             )
             self.screen.blit(
@@ -148,11 +141,9 @@ class Game:
         pygame.display.flip()
 
     def render_text(
-        self, font: freetype.Font, text: str, color: tuple[int, int, int]
+        self, font: pygame.font.Font, text: str, color: tuple[int, int, int]
     ) -> pygame.Surface:
-        # pygame._freetype.Font.render zwraca parę (Surface, Rect).
-        rendered_surface, _ = font.render(text, color)
-        return rendered_surface
+        return font.render(text, True, color)
 
     def play(self) -> None:
         running = True
